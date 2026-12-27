@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "tugtainer",
+    "title": "tugtainer",
+    "href": "https://github.com/Quenary/tugtainer",
+    "column": "featured",
+    "tags": ["Python", "FastAPI", "Angular"],
+    "icon": "tugtainer/icon.png",
+    "images": [
+      "tugtainer/containers.png",
+      "tugtainer/container-card.png",
+      "tugtainer/hosts.png"
+    ],
+    "description": {
+      "en": "App for automatic Docker/Podman container updates with a web UI.",
+      "ru": "Приложение для автоматического обновления контейнеров Docker/Podman с веб-интерфейсом"
+    }
+  },
+  {
+    "slug": "konvoez",
+    "title": "konvoez",
+    "href": "https://github.com/Quenary/konvoez",
+    "column": "featured",
+    "tags": ["TypeScript", "Angular", "NestJS", "MediaSoup", "Electron", "Rust"],
+    "icon": "konvoez/icon.png",
+    "images": [
+      "konvoez/chat-desktop.png",
+      "konvoez/chat-mobile.png"
+    ],
+    "description": {
+      "en": "Lightweight chat app. Think of it as a single Discord server with text and voice channels, direct messages, and more.",
+      "ru": "Легковесное приложение для общения. Думайте о нем как об одном сервере Discord с текстовыми и голосовыми каналами, личными сообщениями и прочим."
+    }
+  },
+  {
+    "slug": "cardholder_pwa",
+    "title": "cardholder_pwa",
+    "href": "https://github.com/Quenary/cardholder_pwa",
+    "column": "featured",
+    "tags": ["Python", "FastAPI", "Angular"],
+    "icon": "cardholder_pwa/icon.png",
+    "images": [
+      "cardholder_pwa/hero.webp",
+      "cardholder_pwa/cards.webp",
+      "cardholder_pwa/code.webp"
+    ],
+    "description": {
+      "en": "App for your loyalty and discount cards.",
+      "ru": "Приложение для ваших карт лояльности и скидок"
+    }
+  },
+  {
+    "slug": "ekivoki",
+    "title": "Ekivoki",
+    "href": "https://play.google.com/store/apps/details?id=com.ekivokium.game",
+    "column": "featured",
+    "tags": ["Ionic", "Capacitor", "Android"],
+    "icon": "ekivoki/icon.png",
+    "images": [
+      "ekivoki/task.png",
+      "ekivoki/dice.png",
+      "ekivoki/round.png"
+    ],
+    "description": {
+      "en": "The Ekivoki game for large and small groups.",
+      "ru": "Игра Экивоки для больших и маленьких компаний"
+    }
+  },
+  {
+    "slug": "capacitor-yandex-ads",
+    "title": "capacitor-yandex-ads",
+    "href": "https://github.com/Quenary/capacitor-yandex-ads",
+    "column": "compact",
+    "tags": ["TypeScript", "Capacitor", "Swift", "Java"],
+    "images": [],
+    "description": {
+      "en": "Capacitor plugin for Yandex Ads on Android and iOS.",
+      "ru": "Плагин Capacitor для Яндекс Рекламы на Android и iOS."
+    }
+  },
+  {
+    "slug": "antigravity-patcher",
+    "title": "antigravity-patcher",
+    "href": "https://github.com/Quenary/antigravity-patcher",
+    "column": "compact",
+    "tags": ["PowerShell", "Shell"],
+    "images": [],
+    "description": {
+      "en": "Lightweight Google Antigravity patcher for macOS, Linux, and Windows without extra dependencies.",
+      "ru": "Легковесный патчер Google Antigravity для macOS, Linux и Windows без лишних зависимостей"
+    }
+  }
+]

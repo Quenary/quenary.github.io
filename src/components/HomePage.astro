@@ -1,0 +1,52 @@
+---
+import CompactCard from './CompactCard.astro';
+import FeaturedCard from './FeaturedCard.astro';
+import Header from './Header.astro';
+import ScreenshotDialog from './ScreenshotDialog.astro';
+import { getProfile, getProjects } from '../lib/content';
+import { ui, type Locale } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale];
+const profile = getProfile(locale);
+const featured = getProjects('featured');
+const compact = getProjects('compact');
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={profile.bio} />
+    <title>{profile.name}</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="ru" href="/ru/" />
+    <link rel="alternate" hreflang="x-default" href="/en/" />
+  </head>
+  <body>
+    <div class="page">
+      <Header locale={locale} />
+      <div class="projects">
+        <section class="column" aria-labelledby="featured-heading">
+          <h2 id="featured-heading">{copy.featured}</h2>
+          {featured.map((project, index) => (
+            <FeaturedCard project={project} locale={locale} priority={index === 0} />
+          ))}
+        </section>
+        <section class="column" aria-labelledby="compact-heading">
+          <h2 id="compact-heading">{copy.compact}</h2>
+          {compact.map((project) => <CompactCard project={project} locale={locale} />)}
+        </section>
+      </div>
+    </div>
+    <ScreenshotDialog locale={locale} />
+  </body>
+</html>
