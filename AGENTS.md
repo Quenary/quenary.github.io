@@ -1,4 +1,4 @@
-This repository is portfolio site of Eugene Savin: Astro, static, EN/RU. 
+This repository is portfolio site of Eugene Savin: Astro, static, EN/RU.
 
 Commands are in `package.json`.
 
