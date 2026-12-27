@@ -1,0 +1,24 @@
+---
+import TechTags from './TechTags.astro';
+import type { Project } from '../lib/content';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<article class="card">
+  <div class="card-body">
+    <h3>{project.title}</h3>
+    <p>{project.description[locale]}</p>
+    <TechTags tags={project.tags} />
+    <a class="card-link" href={project.href}>
+      {copy.openProject}
+    </a>
+  </div>
+</article>

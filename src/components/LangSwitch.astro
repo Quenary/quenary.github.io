@@ -1,0 +1,40 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { localeStorageKey, locales, ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<nav class="lang-switch" aria-label={copy.language}>
+  {locales.map((code) => (
+    <a
+      href={getRelativeLocaleUrl(code, '/')}
+      hreflang={code}
+      lang={code}
+      aria-current={code === locale ? 'page' : undefined}
+      data-locale={code}
+    >
+      {code.toUpperCase()}
+    </a>
+  ))}
+</nav>
+
+<script define:vars={{ localeStorageKey }}>
+  document.querySelectorAll('.lang-switch a[data-locale]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const next = link.getAttribute('data-locale');
+      if (next === 'en' || next === 'ru') {
+        try {
+          localStorage.setItem(localeStorageKey, next);
+        } catch {
+          // Ignore blocked storage; the locale URL still changes.
+        }
+      }
+    });
+  });
+</script>

@@ -1,0 +1,39 @@
+---
+import { localeStorageKey } from '../i18n/ui';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Eugene Savin</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="canonical" href="/en/" />
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/en/" />
+    </noscript>
+    <script define:vars={{ localeStorageKey }}>
+      let stored = null;
+      try {
+        stored = localStorage.getItem(localeStorageKey);
+      } catch {
+        // Ignore blocked storage; fall back to the browser language.
+      }
+      const primary = navigator.languages?.[0] || navigator.language || '';
+      const prefersRu = primary === 'ru' || primary.startsWith('ru-');
+      const locale =
+        stored === 'ru' || stored === 'en' ? stored : prefersRu ? 'ru' : 'en';
+      location.replace(`/${locale}/`);
+    </script>
+  </head>
+  <body>
+    <main class="detect">
+      <p>
+        <a href="/en/">Continue in English</a>
+      </p>
+    </main>
+  </body>
+</html>

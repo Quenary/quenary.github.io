@@ -1,0 +1,11 @@
+:root {
+  --bg: #12131a;
+  --bg-elevated: #1f2333;
+  --heading: #ffffff;
+  --text: #a8b0c4;
+  --accent: #6788ff;
+  --accent-bg: rgb(103 136 255 / 0.16);
+  --border: rgb(255 255 255 / 0.08);
+  --overlay: rgb(8 9 14 / 0.72);
+  --focus: #6788ff;
+}

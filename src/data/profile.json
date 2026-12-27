@@ -1,0 +1,24 @@
+{
+  "github": "https://github.com/Quenary",
+  "instagram": "https://www.instagram.com/quenary/",
+  "support": [
+    { "id": "boosty", "href": "https://boosty.to/quenary" },
+    {
+      "id": "donationalerts",
+      "href": "https://www.donationalerts.com/r/quenary"
+    },
+    { "id": "tribute", "href": "https://web.tribute.tg/d/LFH" },
+    {
+      "id": "tributeTelegram",
+      "href": "https://t.me/tribute/app?startapp=dLFH"
+    }
+  ],
+  "en": {
+    "name": "Eugene Savin",
+    "bio": "Hi! I'm a Senior Frontend developer with more than 9 years of commercial experience. I also work with NestJS, Python, Ionic/Capacitor, and a few other technologies. In my free time I build open-source and self-hosted solutions."
+  },
+  "ru": {
+    "name": "Евгений Савин",
+    "bio": "Привет! Я Senior Frontend разработчик с более 9 годами опыта в коммерческой разработке. Также владею NestJS, Python, Ionic/Capacitor и некоторыми другими технологиями. В свободное время занимаюсь разработкой open-source и self-hosted решений."
+  }
+}

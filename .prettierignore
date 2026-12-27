@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+package-lock.json
+public/ads.txt
+public/app-ads.txt
+public/googlefd374077928e1f42.html

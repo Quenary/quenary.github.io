@@ -1,0 +1,56 @@
+---
+import { getProfile } from '../lib/content';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const profile = getProfile(locale);
+const copy = ui[locale];
+---
+
+<dialog
+  class="support-dialog"
+  id="support-dialog"
+  aria-labelledby="support-dialog-title"
+>
+  <div class="support-dialog-body">
+    <div class="support-dialog-head">
+      <h2 id="support-dialog-title">{copy.supportTitle}</h2>
+      <button type="button" class="support-dialog-close" data-support-close>
+        {copy.supportClose}
+      </button>
+    </div>
+    <ul>
+      {profile.support.map((link) => (
+        <li>
+          <a href={link.href}>
+            {copy.supportLinks[link.id as keyof typeof copy.supportLinks]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector('#support-dialog');
+  const openButton = document.querySelector('[data-support-open]');
+  const closeButton = document.querySelector('[data-support-close]');
+
+  if (
+    dialog instanceof HTMLDialogElement &&
+    openButton instanceof HTMLButtonElement
+  ) {
+    openButton.addEventListener('click', () => dialog.showModal());
+    closeButton?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') dialog.close();
+    });
+  }
+</script>

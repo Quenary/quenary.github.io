@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import TechTags from './TechTags.astro';
+import {
+  resolveProjectImage,
+  resolveProjectImages,
+  type Project,
+} from '../lib/content';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  priority?: boolean;
+}
+
+const { project, locale, priority = false } = Astro.props;
+const copy = ui[locale];
+const images = resolveProjectImages(project.images);
+const cover = images[0];
+const icon =
+  'icon' in project && project.icon
+    ? resolveProjectImage(project.icon)
+    : undefined;
+---
+
+<article class="card featured-card" data-gallery>
+  <header class="card-head">
+    {icon && (
+      <Image src={icon} alt="" width={36} height={36} densities={[1, 2]} />
+    )}
+    <h3>{project.title}</h3>
+  </header>
+  <div class="featured-main">
+    <div class="media">
+      <div class="media-frame">
+        {cover ? (
+          <button
+            type="button"
+            class="media-open"
+            data-screenshot-open
+            aria-label={`${copy.openScreenshot}: ${project.title}`}
+          >
+            <Image
+              src={cover}
+              alt=""
+              widths={[480, 768, 960, 1280, 1600]}
+              sizes="(max-width: 860px) 100vw, 420px"
+              priority={priority}
+              data-cover
+            />
+          </button>
+        ) : (
+          <div class="media-placeholder" aria-hidden="true"></div>
+        )}
+      </div>
+      {images.length > 1 && (
+        <div class="thumbs">
+          {images.map((image, index) => (
+            <button
+              type="button"
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              aria-label={`${project.title}: ${copy.screenshotTitle} ${index + 1}`}
+              data-thumb={index}
+            >
+              <Image
+                src={image}
+                alt=""
+                widths={[480, 768, 960, 1280, 1600]}
+                sizes="(max-width: 860px) 100vw, 420px"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="card-body">
+      <p>{project.description[locale]}</p>
+      <TechTags tags={project.tags} />
+      <a class="card-link" href={project.href}>
+        {copy.openProject}
+      </a>
+    </div>
+  </div>
+</article>
