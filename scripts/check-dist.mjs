@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const adsHash = '0ad9e911106983d41edbfdecfc0bb580711e02cc230284173189c0ea46a7702c';
-const appAdsHash = '03bcab9c39e359072f6f8282f1ea421bc3a57f256a133b7e5a750e2648facabb';
+const adsHash =
+  '0ad9e911106983d41edbfdecfc0bb580711e02cc230284173189c0ea46a7702c';
+const appAdsHash =
+  '03bcab9c39e359072f6f8282f1ea421bc3a57f256a133b7e5a750e2648facabb';
 
 function sha256(path) {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -64,10 +66,16 @@ const ru = readFileSync('dist/ru/index.html', 'utf8');
 if (!en.includes('lang="en"') || !ru.includes('lang="ru"')) {
   throw new Error('localized html lang is missing');
 }
-if (!en.includes('id="screenshot-dialog"') || !ru.includes('id="screenshot-dialog"')) {
+if (
+  !en.includes('id="screenshot-dialog"') ||
+  !ru.includes('id="screenshot-dialog"')
+) {
   throw new Error('screenshot dialog is missing');
 }
-if (!en.includes('data-screenshot-open') || !ru.includes('data-screenshot-open')) {
+if (
+  !en.includes('data-screenshot-open') ||
+  !ru.includes('data-screenshot-open')
+) {
   throw new Error('screenshot open controls are missing');
 }
 if (
@@ -81,7 +89,10 @@ if (
 if (!en.includes('>Support<') || !ru.includes('>Поддержать<')) {
   throw new Error('localized support label is missing');
 }
-if (!en.includes('fetchpriority="high"') || !ru.includes('fetchpriority="high"')) {
+if (
+  !en.includes('fetchpriority="high"') ||
+  !ru.includes('fetchpriority="high"')
+) {
   throw new Error('priority cover image is missing');
 }
 if (
@@ -90,17 +101,27 @@ if (
 ) {
   throw new Error('localized screenshot thumb labels are missing');
 }
-if (!ru.includes('Приложение для автоматического обновления контейнеров Docker/Podman с веб-интерфейсом')) {
+if (
+  !ru.includes(
+    'Приложение для автоматического обновления контейнеров Docker/Podman с веб-интерфейсом',
+  )
+) {
   throw new Error('updated tugtainer copy is missing');
 }
 if (
-  !en.includes('Lightweight Google Antigravity patcher for macOS, Linux, and Windows without extra dependencies.') ||
-  !ru.includes('Легковесный патчер Google Antigravity для macOS, Linux и Windows без лишних зависимостей')
+  !en.includes(
+    'Lightweight Google Antigravity patcher for macOS, Linux, and Windows without extra dependencies.',
+  ) ||
+  !ru.includes(
+    'Легковесный патчер Google Antigravity для macOS, Linux и Windows без лишних зависимостей',
+  )
 ) {
   throw new Error('updated antigravity-patcher copy is missing');
 }
 if (en.includes('(bash, powershell)') || ru.includes('(bash, powershell)')) {
-  throw new Error('antigravity-patcher description still mentions bash/powershell');
+  throw new Error(
+    'antigravity-patcher description still mentions bash/powershell',
+  );
 }
 if (
   !en.includes('>TypeScript<') ||
@@ -112,7 +133,10 @@ if (
 ) {
   throw new Error('capacitor-yandex-ads tags are missing');
 }
-if (ru.includes('Python (FastAPI) + Angular') || en.includes('Python (FastAPI) + Angular')) {
+if (
+  ru.includes('Python (FastAPI) + Angular') ||
+  en.includes('Python (FastAPI) + Angular')
+) {
   throw new Error('project descriptions still mention technologies in prose');
 }
 

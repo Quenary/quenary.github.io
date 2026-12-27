@@ -38,12 +38,18 @@ const compact = getProjects('compact');
         <section class="column" aria-labelledby="featured-heading">
           <h2 id="featured-heading">{copy.featured}</h2>
           {featured.map((project, index) => (
-            <FeaturedCard project={project} locale={locale} priority={index === 0} />
+            <FeaturedCard
+              project={project}
+              locale={locale}
+              priority={index === 0}
+            />
           ))}
         </section>
         <section class="column" aria-labelledby="compact-heading">
           <h2 id="compact-heading">{copy.compact}</h2>
-          {compact.map((project) => <CompactCard project={project} locale={locale} />)}
+          {compact.map((project) => (
+            <CompactCard project={project} locale={locale} />
+          ))}
         </section>
       </div>
     </div>

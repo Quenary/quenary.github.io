@@ -17,6 +17,8 @@ const copy = ui[locale];
     <h3>{project.title}</h3>
     <p>{project.description[locale]}</p>
     <TechTags tags={project.tags} />
-    <a class="card-link" href={project.href}>{copy.openProject}</a>
+    <a class="card-link" href={project.href}>
+      {copy.openProject}
+    </a>
   </div>
 </article>

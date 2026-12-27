@@ -11,19 +11,17 @@ const copy = ui[locale];
 ---
 
 <nav class="lang-switch" aria-label={copy.language}>
-  {
-    locales.map((code) => (
-      <a
-        href={getRelativeLocaleUrl(code, '/')}
-        hreflang={code}
-        lang={code}
-        aria-current={code === locale ? 'page' : undefined}
-        data-locale={code}
-      >
-        {code.toUpperCase()}
-      </a>
-    ))
-  }
+  {locales.map((code) => (
+    <a
+      href={getRelativeLocaleUrl(code, '/')}
+      hreflang={code}
+      lang={code}
+      aria-current={code === locale ? 'page' : undefined}
+      data-locale={code}
+    >
+      {code.toUpperCase()}
+    </a>
+  ))}
 </nav>
 
 <script define:vars={{ localeStorageKey }}>

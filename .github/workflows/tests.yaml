@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        id: install
+        run: npm ci
+
+      - name: Run lint
+        if: always() && steps.install.outcome == 'success'
+        run: npm run lint
+
+      - name: Run Prettier check
+        if: always() && steps.install.outcome == 'success'
+        run: npm run prettier-check
+
+      - name: Build
+        id: build
+        if: always() && steps.install.outcome == 'success'
+        run: npm run build
+
+      - name: Check dist
+        if: always() && steps.build.outcome == 'success'
+        run: npm run check

@@ -20,11 +20,12 @@ import '../styles/global.css';
       try {
         stored = localStorage.getItem(localeStorageKey);
       } catch {
-        stored = null;
+        // Ignore blocked storage; fall back to the browser language.
       }
       const primary = navigator.languages?.[0] || navigator.language || '';
       const prefersRu = primary === 'ru' || primary.startsWith('ru-');
-      const locale = stored === 'ru' || stored === 'en' ? stored : prefersRu ? 'ru' : 'en';
+      const locale =
+        stored === 'ru' || stored === 'en' ? stored : prefersRu ? 'ru' : 'en';
       location.replace(`/${locale}/`);
     </script>
   </head>

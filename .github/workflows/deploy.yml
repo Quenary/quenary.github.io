@@ -15,7 +15,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  tests:
+    name: Tests
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tests.yaml
+
   build:
+    needs: tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,8 +36,6 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
-      - name: Check dist
-        run: npm run check
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

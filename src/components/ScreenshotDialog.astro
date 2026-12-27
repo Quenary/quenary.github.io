@@ -9,7 +9,11 @@ const { locale } = Astro.props;
 const copy = ui[locale];
 ---
 
-<dialog class="screenshot-dialog" id="screenshot-dialog" aria-label={copy.screenshotTitle}>
+<dialog
+  class="screenshot-dialog"
+  id="screenshot-dialog"
+  aria-label={copy.screenshotTitle}
+>
   <div class="screenshot-dialog-body">
     <button type="button" class="screenshot-dialog-close" data-screenshot-close>
       {copy.screenshotClose}
@@ -41,7 +45,9 @@ const copy = ui[locale];
   const closeButton = document.querySelector('[data-screenshot-close]');
   const prevButton = document.querySelector('[data-screenshot-prev]');
   const nextButton = document.querySelector('[data-screenshot-next]');
-  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotionQuery = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  );
 
   type Gallery = {
     card: HTMLElement;
@@ -67,7 +73,10 @@ const copy = ui[locale];
     gallery.cover.src = image.currentSrc || image.src;
     gallery.cover.srcset = image.srcset;
     gallery.thumbs.forEach((thumb, thumbIndex) => {
-      thumb.setAttribute('aria-pressed', thumbIndex === gallery.index ? 'true' : 'false');
+      thumb.setAttribute(
+        'aria-pressed',
+        thumbIndex === gallery.index ? 'true' : 'false',
+      );
     });
     if (activeGallery === gallery && dialogImage instanceof HTMLImageElement) {
       dialogImage.src = image.currentSrc || image.src;
@@ -85,7 +94,12 @@ const copy = ui[locale];
 
   function startGallery(gallery: Gallery) {
     stopGallery(gallery);
-    if (reduceMotionQuery.matches || gallery.thumbs.length < 2 || document.hidden) return;
+    if (
+      reduceMotionQuery.matches ||
+      gallery.thumbs.length < 2 ||
+      document.hidden
+    )
+      return;
     if (dialog instanceof HTMLDialogElement && dialog.open) return;
     if (gallery.card.matches(':hover, :focus-within')) return;
     gallery.timer = window.setInterval(() => {
@@ -102,7 +116,11 @@ const copy = ui[locale];
   }
 
   function openGallery(gallery: Gallery) {
-    if (!(dialog instanceof HTMLDialogElement) || !(dialogImage instanceof HTMLImageElement)) return;
+    if (
+      !(dialog instanceof HTMLDialogElement) ||
+      !(dialogImage instanceof HTMLImageElement)
+    )
+      return;
     activeGallery = gallery;
     stopAll();
     showSlide(gallery, gallery.index);
@@ -120,13 +138,18 @@ const copy = ui[locale];
     if (!(card instanceof HTMLElement)) return;
     const cover = card.querySelector('[data-cover]');
     const openButton = card.querySelector('[data-screenshot-open]');
-    if (!(cover instanceof HTMLImageElement) || !(openButton instanceof HTMLButtonElement)) return;
+    if (
+      !(cover instanceof HTMLImageElement) ||
+      !(openButton instanceof HTMLButtonElement)
+    )
+      return;
 
     const gallery: Gallery = {
       card,
       cover,
       thumbs: [...card.querySelectorAll('[data-thumb]')].filter(
-        (thumb): thumb is HTMLButtonElement => thumb instanceof HTMLButtonElement,
+        (thumb): thumb is HTMLButtonElement =>
+          thumb instanceof HTMLButtonElement,
       ),
       index: 0,
       timer: undefined,
@@ -145,7 +168,11 @@ const copy = ui[locale];
     gallery.card.addEventListener('mouseleave', () => startGallery(gallery));
     gallery.card.addEventListener('focusin', () => stopGallery(gallery));
     gallery.card.addEventListener('focusout', (event) => {
-      if (event.relatedTarget instanceof Node && gallery.card.contains(event.relatedTarget)) return;
+      if (
+        event.relatedTarget instanceof Node &&
+        gallery.card.contains(event.relatedTarget)
+      )
+        return;
       startGallery(gallery);
     });
     startGallery(gallery);
@@ -164,8 +191,10 @@ const copy = ui[locale];
     });
     dialog.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeGallery();
-      if (event.key === 'ArrowLeft' && activeGallery) showSlide(activeGallery, activeGallery.index - 1);
-      if (event.key === 'ArrowRight' && activeGallery) showSlide(activeGallery, activeGallery.index + 1);
+      if (event.key === 'ArrowLeft' && activeGallery)
+        showSlide(activeGallery, activeGallery.index - 1);
+      if (event.key === 'ArrowRight' && activeGallery)
+        showSlide(activeGallery, activeGallery.index + 1);
     });
     dialog.addEventListener('close', () => {
       activeGallery = undefined;

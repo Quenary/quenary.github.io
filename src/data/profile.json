@@ -3,9 +3,15 @@
   "instagram": "https://www.instagram.com/quenary/",
   "support": [
     { "id": "boosty", "href": "https://boosty.to/quenary" },
-    { "id": "donationalerts", "href": "https://www.donationalerts.com/r/quenary" },
+    {
+      "id": "donationalerts",
+      "href": "https://www.donationalerts.com/r/quenary"
+    },
     { "id": "tribute", "href": "https://web.tribute.tg/d/LFH" },
-    { "id": "tributeTelegram", "href": "https://t.me/tribute/app?startapp=dLFH" }
+    {
+      "id": "tributeTelegram",
+      "href": "https://t.me/tribute/app?startapp=dLFH"
+    }
   ],
   "en": {
     "name": "Eugene Savin",

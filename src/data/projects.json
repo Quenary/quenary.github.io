@@ -21,12 +21,16 @@
     "title": "konvoez",
     "href": "https://github.com/Quenary/konvoez",
     "column": "featured",
-    "tags": ["TypeScript", "Angular", "NestJS", "MediaSoup", "Electron", "Rust"],
-    "icon": "konvoez/icon.png",
-    "images": [
-      "konvoez/chat-desktop.png",
-      "konvoez/chat-mobile.png"
+    "tags": [
+      "TypeScript",
+      "Angular",
+      "NestJS",
+      "MediaSoup",
+      "Electron",
+      "Rust"
     ],
+    "icon": "konvoez/icon.png",
+    "images": ["konvoez/chat-desktop.png", "konvoez/chat-mobile.png"],
     "description": {
       "en": "Lightweight chat app. Think of it as a single Discord server with text and voice channels, direct messages, and more.",
       "ru": "Легковесное приложение для общения. Думайте о нем как об одном сервере Discord с текстовыми и голосовыми каналами, личными сообщениями и прочим."
@@ -56,11 +60,7 @@
     "column": "featured",
     "tags": ["Ionic", "Capacitor", "Android"],
     "icon": "ekivoki/icon.png",
-    "images": [
-      "ekivoki/task.png",
-      "ekivoki/dice.png",
-      "ekivoki/round.png"
-    ],
+    "images": ["ekivoki/task.png", "ekivoki/dice.png", "ekivoki/round.png"],
     "description": {
       "en": "The Ekivoki game for large and small groups.",
       "ru": "Игра Экивоки для больших и маленьких компаний"
